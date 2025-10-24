@@ -1,0 +1,500 @@
+body {
+    font-family: "Poppins", sans-serif;
+    min-height: 100vh;
+}
+
+/* Brand Background Color - Green Palette */
+.bg-brand-lightblue {
+    background-color: #4CAF50; /* Primary Green */
+}
+.bg-brand-blue {
+    background-color: #388E3C; /* Darker Green */
+}
+.bg-brand-lightred {
+    background-color: #66BB6A; /* Light Green */
+}
+.bg-brand-purple {
+    background-color: #2E7D32; /* Dark Green */
+}
+.bg-brand-red {
+    background-color: #1B5E20; /* Very Dark Green */
+}
+
+/* Additional Green Variants */
+.bg-brand-green {
+    background-color: #4CAF50; /* Primary Green */
+}
+.bg-brand-light-green {
+    background-color: #81C784; /* Light Green */
+}
+.bg-brand-dark-green {
+    background-color: #2E7D32; /* Dark Green */
+}
+.bg-brand-accent-green {
+    background-color: #8BC34A; /* Accent Green */
+}
+
+/* Brand Text Color - Green Palette */
+.color-brand-lightblue {
+    color: #4CAF50;
+}
+.color-brand-blue {
+    color: #388E3C;
+}
+.color-brand-lightred {
+    color: #66BB6A;
+}
+.color-brand-purple {
+    color: #2E7D32;
+}
+.color-brand-red {
+    color: #1B5E20;
+}
+
+/* Additional Green Text Colors */
+.color-brand-green {
+    color: #4CAF50;
+}
+.color-brand-light-green {
+    color: #81C784;
+}
+.color-brand-dark-green {
+    color: #2E7D32;
+}
+.color-brand-accent-green {
+    color: #8BC34A;
+}
+
+/* Bootstrap Override - Green Theme */
+.text-primary {
+    color: #4CAF50 !important;
+}
+
+.btn-primary {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+}
+
+.btn-primary:hover {
+    background-color: #388E3C;
+    border-color: #388E3C;
+}
+
+.btn-primary:focus, .btn-primary.focus {
+    box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+}
+
+.btn-outline-primary {
+    color: #4CAF50;
+    border-color: #4CAF50;
+}
+
+.btn-outline-primary:hover {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+    color: #fff;
+}
+
+.btn-success {
+    background-color: #66BB6A;
+    border-color: #66BB6A;
+}
+
+.btn-success:hover {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+}
+
+.bg-primary {
+    background-color: #4CAF50 !important;
+}
+
+.bg-success {
+    background-color: #66BB6A !important;
+}
+
+.border-primary {
+    border-color: #4CAF50 !important;
+}
+
+.border-success {
+    border-color: #66BB6A !important;
+}
+
+/* Alert Colors */
+.alert-success {
+    background-color: #E8F5E8;
+    border-color: #4CAF50;
+    color: #2E7D32;
+}
+
+/* Badge Colors */
+.badge.bg-primary {
+    background-color: #4CAF50 !important;
+}
+
+.badge.bg-success {
+    background-color: #66BB6A !important;
+}
+
+/* Link Colors */
+a {
+    color: #4CAF50;
+}
+
+a:hover {
+    color: #388E3C;
+}
+
+/* Navbar Helpers */
+main {
+    padding-top: 3.7rem;
+}
+
+/* Positioning Helpers */
+.mt-n4 {
+    margin-top: -1rem;
+}
+
+/* Carousel Overlay */
+@media screen and (max-width: 768px) {
+    .carousel-overlay-container {
+        top: 30%;
+    }
+    .carousel-overlay-heading {
+        font-size: 8vw;
+    }
+    .carousel-overlay-content {
+        font-size: 2.5vw;
+    }
+}
+@media screen and (min-width: 768px) {
+    .carousel-overlay-container {
+        top: 40%;
+    }
+    .carousel-overlay-heading {
+        font-size: 4rem;
+    }
+}
+.carousel-overlay-container {
+    position: absolute;
+    right: 15%;
+    z-index: 20;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    background-color: rgba(76, 175, 80, 0.8); /* Green overlay */
+    padding: 1rem;
+    border-radius: 5px;
+}
+
+/* Front Card */
+.card-front-info {
+    width: 25rem;
+    color: white;
+    border-radius: 0;
+    border: 0;
+    padding: 1.6rem;
+}
+
+/* Front Slick */
+.slick-front-item {
+    margin: 0.8rem;
+}
+.slick-front .slick-prev:before,
+.slick-front .slick-next:before {
+    color: #4CAF50; /* Green arrows */
+}
+
+/* Testimonials */
+.testimonial-container {
+    background-image: url("/assets/testimonials/main-bg.jpg");
+    background-size: 100% auto;
+    background-clip: border-box;
+}
+
+.testimonial-card {
+    margin: 0.8rem;
+    min-height: 380 px;
+    /* width: 18rem; */
+}
+.testimonial-card-image {
+    width: 8rem;
+    border-radius: 50%;
+    margin: 0 auto 1rem auto;
+}
+
+/* Typography Manipulator */
+.link-light-silent {
+    color: #f8f9fa !important;
+    text-decoration-line: none;
+}
+.link-light-silent:hover {
+    color: #f9fafb !important;
+    text-decoration-line: underline;
+}
+.link-child-dark a {
+    color: #212529 !important;
+}
+.nodrag {
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Profile */
+.profile-item {
+    user-select: none;
+    -webkit-user-drag: none;
+    color: #212529;
+    text-decoration: none;
+    padding: 0.7rem 1rem;
+}
+.profile-item:hover {
+    color: #212529;
+    background-color: #E8F5E8; /* Light green hover */
+}
+.profile-item:active {
+    background-color: #C8E6C9; /* Darker green active */
+}
+.profile-select {
+    user-select: none;
+    -webkit-user-drag: none;
+    color: #212529;
+    text-decoration: none;
+    padding: 0.7rem 1rem;
+}
+.profile-select:hover {
+    color: #212529;
+    background-color: #F1F8E9; /* Very light green hover */
+}
+.profile-select:active {
+    background-color: #E8F5E8; /* Light green active */
+}
+
+/* Custom Green Gradients */
+.gradient-green {
+    background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+}
+
+.gradient-light-green {
+    background: linear-gradient(135deg, #81C784 0%, #4CAF50 100%);
+}
+
+.gradient-dark-green {
+    background: linear-gradient(135deg, #388E3C 0%, #2E7D32 100%);
+}
+
+/* Form Controls Green Theme */
+.form-control:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+}
+
+/* Table Green Theme */
+.table-success {
+    background-color: #E8F5E8;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #F1F8E9;
+}
+
+/* Progress Bar Green */
+.progress-bar {
+    background-color: #4CAF50;
+}
+
+/* Pagination Green */
+.page-link {
+    color: #4CAF50;
+}
+
+.page-link:hover {
+    color: #388E3C;
+    background-color: #E8F5E8;
+    border-color: #4CAF50;
+}
+
+.page-item.active .page-link {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+}
+
+/* Dropdown Green */
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: #E8F5E8;
+    color: #2E7D32;
+}
+
+/* Card Hover Effects */
+.card:hover {
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+    transition: all 0.3s ease;
+}
+
+/* Green Accent Borders */
+.border-left-green {
+    border-left: 4px solid #4CAF50 !important;
+}
+
+.border-top-green {
+    border-top: 4px solid #4CAF50 !important;
+}
+
+/* Health/Medical Themed Colors */
+.health-primary {
+    color: #4CAF50 !important;
+}
+
+.health-secondary {
+    color: #66BB6A !important;
+}
+
+.health-accent {
+    color: #8BC34A !important;
+}
+
+.bg-health-light {
+    background-color: #F1F8E9 !important;
+}
+
+.bg-health-medium {
+    background-color: #E8F5E8 !important;
+}
+
+/* Responsive Green Adjustments */
+@media (max-width: 768px) {
+    .btn-primary,
+    .btn-success {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* Animation for Green Elements */
+@keyframes greenPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+    }
+}
+
+.pulse-green {
+    animation: greenPulse 2s infinite;
+}
+
+/* WhatsApp Floating Button - Fixed Position */
+.whatsapp-float {
+    position: fixed !important;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    z-index: 9999 !important;
+    pointer-events: auto;
+}
+
+.whatsapp-button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #25D366;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    transition: all 0.3s ease;
+    animation: whatsappPulse 2s infinite;
+}
+
+.whatsapp-button:hover {
+    background-color: #128C7E;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-button:focus {
+    color: white;
+    outline: none;
+    text-decoration: none;
+}
+
+.whatsapp-button:active {
+    color: white;
+    text-decoration: none;
+}
+
+.whatsapp-button:visited {
+    color: white;
+    text-decoration: none;
+}
+
+@keyframes whatsappPulse {
+    0% {
+        box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 15px rgba(37, 211, 102, 0.7), 0 0 0 10px rgba(37, 211, 102, 0.1);
+    }
+    100% {
+        box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    }
+}
+
+/* Responsive WhatsApp Button */
+@media (max-width: 768px) {
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .whatsapp-button {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+}
+
+/* Additional Green Text Classes */
+.text-brand-green {
+    color: #4CAF50 !important;
+}
+
+.text-brand-dark-green {
+    color: #2E7D32 !important;
+}
+
+.text-brand-light-green {
+    color: #66BB6A !important;
+}/* Ensu
+re WhatsApp button stays on top and fixed during scroll */
+.whatsapp-float {
+    position: fixed !important;
+    z-index: 999999 !important;
+}
+
+/* Prevent any interference with WhatsApp button positioning */
+body {
+    position: relative;
+}
+
+.whatsapp-button {
+    position: relative;
+    z-index: 1;
+}
