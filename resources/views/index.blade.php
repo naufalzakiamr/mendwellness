@@ -6,7 +6,7 @@
 @section('content')
     {{-- SECTION Bootstrap Carousel --}}
     <div id="carouselExampleCaptions" class="carousel slide carousel-fade mb-5" data-bs-ride="carousel"
-        style="margin-top: -1.7rem">
+        style="margin-top: -76px; padding-top: 76px;">
         <div class="carousel-indicators">
             <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0"
                 class="active"></button>
@@ -20,8 +20,8 @@
                     <img class="d-block w-100" src="./assets/front-carousel/1-lg.jpg">
                 </picture>
                 <div class="carousel-overlay-container d-flex align-items-end flex-column">
-                    <p class="carousel-overlay-heading mb-0">mend wellness clinic</p>
-                    <p class="carousel-overlay-content text-end">Klinik kesehatan terpercaya andalan Anda</p>
+                    <p class="carousel-overlay-heading mb-0">Mend Wellness Clinic</p>
+                    <p class="carousel-overlay-content text-end">Pusat fisioterapi terpercaya untuk pemulihan optimal</p>
                 </div>
             </div>
             <div class="carousel-item" data-bs-interval="3000">
@@ -30,9 +30,9 @@
                     <img class="d-block w-100" src="./assets/front-carousel/2-lg.jpg">
                 </picture>
                 <div class="carousel-overlay-container d-flex align-items-end flex-column">
-                    <p class="carousel-overlay-heading mb-0">Poliklinik</p>
-                    <p class="carousel-overlay-content text-end mb-0">Dilengkapi 20 poli, mulai dari Poli Gigi,</p>
-                    <p class="carousel-overlay-content text-end">Obgyn, hingga Anak</p>
+                    <p class="carousel-overlay-heading mb-0">Terapi Komprehensif</p>
+                    <p class="carousel-overlay-content text-end mb-0">Terapi manual, elektroterapi, hidroterapi,</p>
+                    <p class="carousel-overlay-content text-end">dan latihan terapeutik</p>
                 </div>
             </div>
             <div class="carousel-item" data-bs-interval="3000">
@@ -41,9 +41,9 @@
                     <img class="d-block w-100" src="./assets/front-carousel/3-lg.jpg">
                 </picture>
                 <div class="carousel-overlay-container d-flex align-items-end flex-column">
-                    <p class="carousel-overlay-heading mb-0">Reservasi Online</p>
-                    <p class="carousel-overlay-content text-end">Fitur reservasi online mempermudah proses pelayanan</p>
-                    <a href="{{ route('reservasi.barcode') }}" class="btn btn-sm btn-light">Reservasi Sekarang!</a>
+                    <p class="carousel-overlay-heading mb-0">Konsultasi Online</p>
+                    <p class="carousel-overlay-content text-end">Konsultasi dan reservasi fisioterapi mudah dan cepat</p>
+                    <a href="{{ route('reservasi.barcode') }}" class="btn btn-sm btn-light">Konsultasi Sekarang!</a>
                 </div>
             </div>
         </div>
@@ -61,7 +61,7 @@
     {{-- SECTION Important Infos Card --}}
     <div class="container mb-5">
         <div class="row justify-content-center">
-            <h2 class="text-center mb-1">Jadwal <strong>Pelayanan</strong></h2>
+            <h2 class="text-center mb-1">Jadwal <strong>Fisioterapi</strong></h2>
             <p class="text-center text-muted mb-3">Selalu di sisi Anda</p>
             <div class="card card-front-info bg-brand-lightblue col-md-6">
                 <div class="card-body">
@@ -69,7 +69,7 @@
                         <i class="bi bi-clock fs-1 pb-1"></i>
                     </div>
                     <div class="d-flex align-items-center">
-                        <h3 class="mb-2">Jam Pelayanan</h3>
+                        <h3 class="mb-2">Jam Fisioterapi</h3>
                         <p class="ms-2 mb-2">(WIB)</p>
                     </div>
                     <div class="d-flex flex-column">
@@ -95,8 +95,8 @@
                     <div class="mb-1">
                         <i class="bi bi-bandaid fs-1"></i>
                     </div>
-                    <h3>Pendaftaran 24 Jam</h3>
-                    Pendaftaran reservasi poli umum <strong>24 jam x 7 hari</strong> (kecuali maintenance) melalui website
+                    <h3>Konsultasi 24 Jam</h3>
+                    Konsultasi dan reservasi fisioterapi <strong>24 jam x 7 hari</strong> (kecuali maintenance) melalui website
                     Mend Wellness Clinic
                 </div>
             </div>
@@ -106,138 +106,129 @@
 
     {{-- SECTION Services Information --}}
     <div class="container mb-3">
-        <h2 class="text-center mb-1"><strong>Pelayanan</strong> Kami</h2>
-        <p class="text-center text-muted">Kami menyediakan pelayanan yang terbaik untuk anda</p>
+        <h2 class="text-center mb-1"><strong>Fisioterapi</strong> Kami</h2>
+        <p class="text-center text-muted">Kami menyediakan fisioterapi yang terbaik untuk anda</p>
         <div class="slick-front">
             <div class="card slick-front-item">
                 <img src="./assets/front-features-carousel/reservasi.jpg" class="card-img-top">
                 <div class="card-body">
-                    <h5 class="card-title">Reservasi</h5>
-                    <p class="card-text">Reservasi Poli Umum online melalui <strong>website Mend Wellness Clinic</strong></p>
+                    <h5 class="card-title">Terapi Manual</h5>
+                    <p class="card-text">Teknik terapi dengan <strong>sentuhan tangan ahli</strong> untuk mengatasi nyeri dan kekakuan sendi</p>
                 </div>
             </div>
             <div class="card slick-front-item">
                 <img src="./assets/front-features-carousel/pembelian-obat.jpg" class="card-img-top">
                 <div class="card-body">
-                    <h5 class="card-title">Pembelian Obat</h5>
-                    <p class="card-text">Melayani <strong>pembelian obat</strong> OTC atau dengan resep dokter</p>
+                    <h5 class="card-title">Elektroterapi</h5>
+                    <p class="card-text">Terapi menggunakan <strong>stimulasi listrik</strong> untuk mengurangi nyeri dan mempercepat penyembuhan</p>
                 </div>
             </div>
             <div class="card slick-front-item">
                 <img src="./assets/front-features-carousel/poli.jpg" class="card-img-top">
                 <div class="card-body">
-                    <h5 class="card-title">Poli</h5>
-                    <p class="card-text">Terdapat <strong> lebih dari 10 poli</strong> untuk melayani segala keluhan
-                        kesehatan anda</p>
+                    <h5 class="card-title">Latihan Terapeutik</h5>
+                    <p class="card-text">Program <strong>latihan khusus</strong> yang disesuaikan dengan kondisi dan kebutuhan pasien</p>
                 </div>
             </div>
             <div class="card slick-front-item">
                 <img src="./assets/front-features-carousel/rm-digital.jpg" class="card-img-top">
                 <div class="card-body">
-                    <h5 class="card-title">Rekam Medis Digital</h5>
-                    <p class="card-text">Mend Wellness Clinic adalah klinik pertama di Indonesia yang menggunakan <strong>Rekam
-                            Medis Digital</strong></p>
+                    <h5 class="card-title">Hidroterapi</h5>
+                    <p class="card-text">Terapi dalam air untuk <strong>rehabilitasi yang aman</strong> dan efektif bagi semua usia</p>
                 </div>
             </div>
             <div class="card slick-front-item">
                 <img src="./assets/front-features-carousel/fasilitas-kesehatan.jpg" class="card-img-top">
                 <div class="card-body">
-                    <h5 class="card-title">Fasilitas Kesehatan</h5>
-                    <p class="card-text">Fasilitas dan peralatan penunjang kesehatan yang terbaru dan terbaik</p>
+                    <h5 class="card-title">Peralatan Modern</h5>
+                    <p class="card-text">Fasilitas dan peralatan fisioterapi <strong>terbaru dan terbaik</strong> untuk hasil optimal</p>
                 </div>
             </div>
             <div class="card slick-front-item">
                 <img src="./assets/front-features-carousel/tenaga-kompeten.jpg" class="card-img-top">
                 <div class="card-body">
-                    <h5 class="card-title">Tenaga Kompeten</h5>
-                    <p class="card-text">Dokter, perawat, dan staff yang kompeten dan berpengalaman tinggi.</p>
+                    <h5 class="card-title">Fisioterapis Bersertifikat</h5>
+                    <p class="card-text">Tim fisioterapis <strong>profesional dan berpengalaman</strong> dengan sertifikasi internasional</p>
                 </div>
             </div>
         </div>
     </div>
     {{-- !SECTION Services Information --}}
 
-    {{-- SECTION Testimony --}}
+    {{-- SECTION Health Education --}}
     <div class="mb-5">
         <div class="container">
-            <h2 class="text-center mb-1"><strong>Kata</strong> Mereka</h2>
-            <p class="text-center text-muted">Apa kata pasien kami tentang kami</p>
+            <h2 class="text-center mb-1"><strong>Edukasi</strong> Kesehatan</h2>
+            <p class="text-center text-muted">Informasi singkat untuk membantu Anda menjaga kesehatan</p>
         </div>
         <div class="testimonial-container py-3">
             <div class="container">
                 <div class="slick-testimonials">
                     <div class="card testimonial-card text-center">
                         <div class="card-body">
-                            <img src="./assets/avatar/1.jpg" class="testimonial-card-image">
-                            <h5 class="card-title">Mike Varshavski</h5>
-                            <h6 class="card-subtitle mb-2 text-muted">Pensiunan</h6>
-                            <i class="bi bi-quote"></i>
-                            <p class="card-text mb-1">Banyak terdapat poli dan semua staff ramah, sehingga saya nyaman untuk
-                                kontrol disini.</p>
-                            <i class="bi bi-quote"></i>
+                            <div class="mb-3">
+                                <i class="bi bi-heart-pulse fs-1 text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Apa itu Fisioterapi?</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Artikel Mini</h6>
+                            <p class="card-text mb-1">Fisioterapi adalah terapi yang menggunakan latihan fisik dan teknik manual untuk memulihkan fungsi tubuh. Sangat efektif untuk mengatasi nyeri punggung dan cedera olahraga.</p>
                         </div>
                     </div>
                     <div class="card testimonial-card text-center">
                         <div class="card-body">
-                            <img src="./assets/avatar/2.jpg" class="testimonial-card-image">
-                            <h5 class="card-title">Anna Mariana</h5>
-                            <h6 class="card-subtitle mb-2 text-muted">Karyawan Swasta</h6>
-                            <i class="bi bi-quote"></i>
-                            <p class="card-text mb-1">Saya kurang paham teknologi, namun sistem
-                                <strong>Mend Wellness Clinic</strong> mudah dipahami sehingga saya dapat reservasi sendiri
-                            </p>
-                            <i class="bi bi-quote"></i>
+                            <div class="mb-3">
+                                <i class="bi bi-person-walking fs-1 text-success"></i>
+                            </div>
+                            <h5 class="card-title">Manfaat Fisioterapi</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Artikel Mini</h6>
+                            <p class="card-text mb-1">Fisioterapi membantu mengurangi nyeri, meningkatkan mobilitas, dan mempercepat pemulihan pasca cedera. Cocok untuk semua usia dari anak hingga lansia.</p>
                         </div>
                     </div>
                     <div class="card testimonial-card text-center">
                         <div class="card-body">
-                            <img src="./assets/avatar/3.jpg" class="testimonial-card-image">
-                            <h5 class="card-title">John Hopkins</h5>
-                            <h6 class="card-subtitle mb-2 text-muted">Pelajar</h6>
-                            <i class="bi bi-quote"></i>
-                            <p class="card-text mb-1">Aku selalu memilih <strong>Mend Wellness Clinic</strong> ketika ibuku
-                                bertanya ingin checkup dimana</p>
-                            <i class="bi bi-quote"></i>
+                            <div class="mb-3">
+                                <i class="bi bi-activity fs-1 text-warning"></i>
+                            </div>
+                            <h5 class="card-title">Kapan Perlu Fisioterapi?</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Artikel Mini</h6>
+                            <p class="card-text mb-1">Fisioterapi diperlukan saat mengalami nyeri sendi, cedera olahraga, pasca operasi, atau gangguan keseimbangan. Konsultasi dini dapat mencegah komplikasi lebih lanjut.</p>
                         </div>
                     </div>
                     <div class="card testimonial-card text-center">
                         <div class="card-body">
-                            <img src="./assets/avatar/4.jpg" class="testimonial-card-image">
-                            <h5 class="card-title">Rajeev Karim</h5>
-                            <h6 class="card-subtitle mb-2 text-muted">Enterpreneur</h6>
-                            <i class="bi bi-quote"></i>
-                            <p class="card-text mb-1"><strong>Mend Wellness Clinic</strong> satu-satunya klinik di kota yang
-                                menawarkan kecepatan pelayanan tak tertandingi.</p>
-                            <i class="bi bi-quote"></i>
+                            <div class="mb-3">
+                                <i class="bi bi-bandaid fs-1 text-info"></i>
+                            </div>
+                            <h5 class="card-title">Jenis Terapi Fisioterapi</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Artikel Mini</h6>
+                            <p class="card-text mb-1">Terapi manual, latihan terapeutik, elektroterapi, dan hidroterapi adalah beberapa metode fisioterapi. Setiap metode disesuaikan dengan kondisi dan kebutuhan pasien.</p>
                         </div>
                     </div>
                     <div class="card testimonial-card text-center">
                         <div class="card-body">
-                            <img src="./assets/avatar/5.jpg" class="testimonial-card-image">
-                            <h5 class="card-title">Maria Goretti</h5>
-                            <h6 class="card-subtitle mb-2 text-muted">Ibu</h6>
-                            <i class="bi bi-quote"></i>
-                            <p class="card-text mb-1">Saya selalu percaya <strong>Mend Wellness Clinic</strong> untuk memberikan
-                                vaksinasi rutin bagi anak balita saya.</p>
-                            <i class="bi bi-quote"></i>
+                            <div class="mb-3">
+                                <i class="bi bi-shield-check fs-1 text-danger"></i>
+                            </div>
+                            <h5 class="card-title">Tips Pencegahan Cedera</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Artikel Mini</h6>
+                            <p class="card-text mb-1">Lakukan pemanasan sebelum olahraga, jaga postur tubuh yang baik, dan hindari gerakan berulang yang berlebihan. Istirahat cukup juga penting untuk pemulihan otot.</p>
                         </div>
                     </div>
                     <div class="card testimonial-card text-center">
                         <div class="card-body">
-                            <img src="./assets/avatar/dog.jpg" class="testimonial-card-image">
-                            <h5 class="card-title">Doggie</h5>
-                            <h6 class="card-subtitle mb-2 text-muted">Anjing sedang minum</h6>
-                            <i class="bi bi-quote"></i>
-                            <p class="card-text mb-1">Schlop schlop schlop schlop schlop schlop schlop schlop schlop schlop
-                                schlop schlop schlop schlop schlop.</p>
-                            <i class="bi bi-quote"></i>
+                            <div class="mb-3">
+                                <i class="bi bi-house-heart fs-1 text-secondary"></i>
+                            </div>
+                            <h5 class="card-title">Latihan di Rumah</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Artikel Mini</h6>
+                            <p class="card-text mb-1">Stretching ringan, latihan kekuatan dengan berat badan, dan jalan kaki teratur dapat dilakukan di rumah. Konsistensi lebih penting daripada intensitas tinggi.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    {{-- !SECTION Testimony --}}
+    {{-- !SECTION Health Education --}}
 
     {{-- SECTION FAQ --}}
     <div class="container">
@@ -254,11 +245,10 @@
                 </h2>
                 <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
                     <div class="accordion-body">
-                        Karena <strong>Mend Wellness Clinic</strong> merupakan klinik kesehatan yang paling terpercaya di Kota
-                        Surakarta, memiliki pengalaman lebih dari 1 hari dengan sertifikasi klinik A++.
-                        <strong>Mend Wellness Clinic</strong> juga dilengkapi fasilitas modern seperti MRI dan CT-scan untuk
-                        menunjang kesehatan anda. <strong>Mend Wellness Clinic</strong> juga memiliki lebih dari 100 dokter
-                        berpengalaman yang tersebar di 10 poli.
+                        <strong>Mend Wellness Clinic</strong> adalah pusat fisioterapi terpercaya dengan tim fisioterapis 
+                        bersertifikat internasional dan pengalaman lebih dari 10 tahun. Kami dilengkapi peralatan fisioterapi 
+                        modern seperti ultrasound therapy, TENS, dan kolam hidroterapi. <strong>Mend Wellness Clinic</strong> 
+                        menangani berbagai kondisi mulai dari nyeri punggung, cedera olahraga, hingga rehabilitasi pasca operasi.
                     </div>
                 </div>
             </div>
@@ -266,16 +256,15 @@
                 <h2 class="accordion-header" id="headingTwo">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                         data-bs-target="#collapseTwo">
-                        Bagaimana cara reservasi Poli Umum online?
+                        Bagaimana cara reservasi fisioterapi online?
                     </button>
                 </h2>
                 <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                     <div class="accordion-body">
-                        Anda dapat reservasi waktu Poli Umum anda dengan memasuki menu <strong>Reservasi</strong> pada bar
-                        navigasi. Anda akan dipandu untuk mendaftar sebagai pasien <strong>Mend Wellness Clinic</strong> atau login
-                        jika belum. Setelah itu, anda akan diarahkan untuk mengisi tanggal rencana kedatangan pada formulir
-                        reservasi. Setelah itu, pastikan anda datang ke <strong>Mend Wellness Clinic</strong> tepat waktu untuk
-                        mendapatkan perawatan pada Poli Umum kami!
+                        Anda dapat melakukan reservasi fisioterapi melalui menu <strong>Konsultasi</strong> pada website kami. 
+                        Anda akan dipandu untuk mendaftar sebagai pasien <strong>Mend Wellness Clinic</strong> atau login 
+                        jika sudah memiliki akun. Setelah itu, pilih jenis terapi yang dibutuhkan dan jadwal yang tersedia. 
+                        Pastikan datang tepat waktu untuk mendapatkan terapi fisioterapi terbaik!
                     </div>
                 </div>
             </div>
@@ -283,16 +272,15 @@
                 <h2 class="accordion-header" id="headingThree">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                         data-bs-target="#collapseThree">
-                        Bagaimana alur rujuk Poli?
+                        Berapa lama durasi terapi fisioterapi?
                     </button>
                 </h2>
                 <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                     <div class="accordion-body">
-                        Di <strong>Mend Wellness Clinic</strong>, kami sangat berorientasi pada kesehatan Anda. Oleh karena itu,
-                        jika pada kedatangan Poli Umum kami menilai butuh dilakukan tindakan lebih lanjut, anda akan dirujuk
-                        ke 10 Poli Bagian kami. Prosesnya pun sangat mudah, Anda hanya harus mengikuti arahan dokter umum
-                        yang merawat Anda di Poli Umum dan sistem <strong>Mend Wellness Clinic</strong> akan melakukan pekerjaannya
-                        untuk Anda!
+                        Durasi terapi fisioterapi bervariasi tergantung kondisi pasien. Umumnya satu sesi berlangsung 45-60 menit. 
+                        Untuk hasil optimal, biasanya diperlukan 6-12 sesi terapi dengan frekuensi 2-3 kali per minggu. 
+                        <strong>Fisioterapis kami</strong> akan mengevaluasi kondisi Anda dan memberikan program terapi yang 
+                        disesuaikan dengan kebutuhan spesifik Anda.
                     </div>
                 </div>
             </div>

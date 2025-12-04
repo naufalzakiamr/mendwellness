@@ -7,114 +7,95 @@
     <div class="container">
         <div class="mb-5">
             <h1 class="text-center mb-1"><strong>Kontak</strong> Kami</h1>
-            <p class="text-center text-muted">Beri kami pesan menggunakan <strong>form di bawah ini</strong>.</p>
+            <p class="text-center text-muted">Hubungi Mend Wellness Clinic untuk konsultasi dan reservasi terapi</p>
         </div>
-        <div class="row g-0 justify-content-center">
-            <div class="col-12 col-sm-11 col-md-10 col-lg-9 col-xl-8">
-                @if (session('messageError'))
-                    <div class="mb-4 alert alert-danger" role="alert">
-                        <p class="mb-0"><strong>Pesan tidak terkirim</strong></p>
-                        <p class="mb-0">{{ session('messageError') }}</p>
-                    </div>
-                @endif
-                @if (session('messageSuccess'))
-                    <div class="mb-4 alert alert-success" role="alert">
-                        <p class="mb-0">Pesan anda sudah terkirim!</p>
-                    </div>
-                @endif
-                <form class="row" action="{{ route('submitContactMessage') }}" method="post">
-                    @csrf
-                    <div class="col-12 col-md-6 mb-3 mb-md-0">
-                        <label for="fullname" class="form-label">Nama Lengkap</span></label>
-                    <input @auth value="{{ Auth::user()->fullname }}" readonly @else value="{{ old('fullname') }}"
-                        @endauth type="text" class="form-control @error('fullname') is-invalid @enderror" id="fullname"
-                        name="fullname" required autofocus>
-                    @error('fullname')
-                        <div class="invalid-feedback">
-                            {{ $message }}
+        
+        <div class="row justify-content-center">
+            <!-- Contact Information -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-telephone-fill fs-1 text-primary"></i>
                         </div>
-                    @enderror
-                </div>
-                <div class="col-12 col-md-6 mb-3">
-                    <label for="email" class="form-label">Alamat Email</label>
-                <input @auth value="{{ Auth::user()->email }}" readonly @else value="{{ old('email') }}"
-                    @endauth type="email" class="form-control @error('email') is-invalid @enderror" id="email"
-                    name="email" required>
-                @error('email')
-                    <div class="invalid-feedback">
-                        {{ $message }}
+                        <h5 class="card-title">Nomor Telepon</h5>
+                        <p class="card-text">
+                            <strong>Telepon:</strong><br>
+                            <a href="tel:+62274123456" class="text-decoration-none">(0274) 123-456</a>
+                        </p>
+                        <p class="card-text">
+                            <strong>WhatsApp:</strong><br>
+                            <a href="https://wa.me/6281234567890" class="text-decoration-none" target="_blank">+62 812-3456-7890</a>
+                        </p>
+                        <small class="text-muted">Senin - Sabtu: 08.00 - 17.00 WIB</small>
                     </div>
-                @enderror
-                @if ($errors->isEmpty())
-                    <div id="emailHelp" class="form-text">Supaya kami dapat membalas pesan anda</div>
-                @endif
-            </div>
-            <div class="col-12 mb-2">
-                <label for="message" class="form-label">Pesan Anda</label>
-                <textarea class="form-control @error('message') is-invalid @enderror" id="messageTextArea"
-                    oninput="updateWordCount(this)" name=" message" rows="5" required>{{ old('message') }}</textarea>
-                @error('message')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                @enderror
-            </div>
-            <div class="col-12 mb-1">
-                <p class="text-muted mb-1" id="word-counter"><span id="words-now">0</span>
-                    / 5000 karakter</p>
-                <p class=" text-danger">Anda hanya dapat mengirim <strong>1 pesan</strong> dalam <strong>1
-                        jam</strong>.</p>
-            </div>
-            <div class="d-flex">
-                <div
-                    @if (session('buttonRateLimited')) data-bs-toggle="tooltip" data-bs-placement="right" title="{{ session('buttonRateLimited') }}" @endif>
-                    <button type="submit" class="btn btn-primary me-2"
-                        @if (session('buttonRateLimited')) disabled @endif>Kirim
-                        Pesan
-                    </button>
                 </div>
-                <a data-bs-toggle="modal" data-bs-target="#deleteConfirmationModal" href="#!"
-                    class="btn btn-warning">Hapus Pesan</a>
-                <div class="modal fade" id="deleteConfirmationModal" tabindex="-1">
-                    <div class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title" id="modalLabel">Konfirmasi hapus pesan</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                    aria-label="Close"></button>
-                            </div>
-                            <div class="modal-body">
-                                <p>Apakah anda yakin ingin menghapus pesan anda?</p>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
-                                    id="dismissModal">Tidak</button>
-                                <button type="button" class="btn btn-primary" onclick="deleteMessage()">Ya</button>
-                            </div>
+            </div>
+            
+            <!-- Address Information -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-geo-alt-fill fs-1 text-success"></i>
+                        </div>
+                        <h5 class="card-title">Alamat Pusat Fisioterapi</h5>
+                        <p class="card-text">
+                            <strong>Mend Wellness Clinic</strong><br>
+                            Jl. Cempedak No. 317<br>
+                            RT.09/RW.03, Tempel, Caturtunggal<br>
+                            Kec. Depok, Kab. Sleman<br>
+                            D.I. Yogyakarta 55281
+                        </p>
+                        <small class="text-muted">Lokasi strategis dengan akses mudah dan parkir luas</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Google Maps -->
+        <div class="row justify-content-center mt-4">
+            <div class="col-lg-10">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-map me-2"></i>Lokasi Mend Wellness Clinic</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="ratio ratio-16x9">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.0123456789!2d110.3876543!3d-7.7654321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a59c123456789%3A0xabcdef123456789!2sJl.%20Cempedak%20No.317%2C%20Tempel%2C%20Caturtunggal%2C%20Kec.%20Depok%2C%20Kabupaten%20Sleman%2C%20Daerah%20Istimewa%20Yogyakarta%2055281!5e0!3m2!1sid!2sid!4v1699123456789!5m2!1sid!2sid"
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
                         </div>
                     </div>
+                    <div class="card-footer text-muted">
+                        <small><i class="bi bi-info-circle me-1"></i>Klik pada peta untuk membuka di Google Maps</small>
+                    </div>
                 </div>
             </div>
-        </form>
+        </div>
+        
+        <!-- Additional Contact Methods -->
+        <div class="row justify-content-center mt-4">
+            <div class="col-lg-8">
+                <div class="alert alert-info">
+                    <h6 class="alert-heading"><i class="bi bi-clock me-2"></i>Jam Fisioterapi</h6>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>Senin - Kamis:</strong> 08.00 - 17.00 WIB</p>
+                            <p class="mb-1"><strong>Jumat:</strong> 07.30 - 17.00 WIB</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>Sabtu:</strong> 08.00 - 15.00 WIB</p>
+                            <p class="mb-0"><strong>Minggu:</strong> Tutup</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
-</div>
-<script>
-    function deleteMessage() {
-        $("#messageTextArea").val("");
-        $("#dismissModal").trigger("click");
-    }
-
-    function updateWordCount(that) {
-        var cur_length = $(that).val().length;
-        $("#words-now").html(cur_length);
-        if (cur_length > 5000) {
-            $("#word-counter").removeClass("text-muted");
-            $("#word-counter").addClass("text-danger fw-bold");
-        } else {
-            $("#word-counter").addClass("text-muted");
-            $("#word-counter").removeClass("text-danger fw-bold");
-        }
-    }
-</script>
 @endsection

@@ -1,6 +1,161 @@
 body {
     font-family: "Poppins", sans-serif;
     min-height: 100vh;
+    padding-top: 76px; /* Adjust for fixed navbar height */
+}
+
+/* Sticky Navbar Styles */
+.navbar.fixed-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    min-height: 76px;
+}
+
+/* Ensure navbar stays on top */
+.navbar {
+    z-index: 1030 !important;
+}
+
+/* Navbar scroll effect */
+.navbar.navbar-scrolled {
+    background-color: rgba(76, 175, 80, 0.95) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Navbar hide/show animation */
+.navbar.navbar-hidden {
+    transform: translateY(-100%);
+}
+
+/* Navigation preloader */
+.nav-preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #4CAF50, #66BB6A, #4CAF50);
+    background-size: 200% 100%;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.nav-preloader.active {
+    opacity: 1;
+    visibility: visible;
+    animation: loading-bar 2s ease-in-out;
+}
+
+@keyframes loading-bar {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Navbar brand and links */
+.navbar-brand {
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link {
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.navbar-nav .nav-link:hover {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Active nav link indicator */
+.navbar-nav .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 2px;
+    background-color: #fff;
+    border-radius: 2px;
+}
+
+/* Navigation animations */
+.navbar-nav .nav-item {
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: slideInDown 0.6s ease forwards;
+}
+
+.navbar-nav .nav-item.nav-item-loaded {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.navbar-nav .nav-link.nav-link-clicked {
+    transform: scale(0.95);
+}
+
+.navbar-toggler.toggler-clicked {
+    transform: rotate(90deg);
+}
+
+/* Page transition */
+.page-transition {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+}
+
+body.page-loaded .page-transition {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Scroll animations */
+.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s ease;
+}
+
+.card, .testimonial-card, .slick-front-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Smooth scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Adjust carousel margin for fixed navbar */
+.carousel.slide {
+    margin-top: -76px !important;
+    padding-top: 76px;
 }
 
 /* Brand Background Color - Green Palette */
@@ -149,6 +304,506 @@ a:hover {
 /* Navbar Helpers */
 main {
     padding-top: 3.7rem;
+}
+
+/* Navigation Animations */
+.navbar {
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar-nav .nav-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.navbar-nav .nav-link {
+    position: relative;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem !important;
+    border-radius: 5px;
+    margin: 0 0.2rem;
+}
+
+/* Hover Animation - Slide from bottom */
+.navbar-nav .nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #66BB6A, #4CAF50, #388E3C);
+    transition: all 0.4s ease;
+    transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::before {
+    width: 80%;
+}
+
+/* Hover Background Animation */
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: all 0.6s ease;
+    z-index: -1;
+}
+
+.navbar-nav .nav-link:hover::after {
+    left: 100%;
+}
+
+/* Active Link Animation */
+.navbar-nav .nav-link.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.navbar-nav .nav-link.active::before {
+    width: 80%;
+    background: #fff;
+}
+
+/* Hover Effects */
+.navbar-nav .nav-link:hover {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile Menu Animation */
+.navbar-collapse {
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar-toggler {
+    border: none;
+    padding: 0.25rem 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+}
+
+.navbar-toggler:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+/* Navbar Brand Animation */
+.navbar-brand {
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+    color: #fff !important;
+}
+
+.navbar-brand img {
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover img {
+    transform: rotate(5deg);
+}
+
+/* Loading Animation for Navigation */
+@keyframes navSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.navbar-nav .nav-item {
+    animation: navSlideIn 0.6s ease forwards;
+}
+
+.navbar-nav .nav-item:nth-child(1) { animation-delay: 0.1s; }
+.navbar-nav .nav-item:nth-child(2) { animation-delay: 0.2s; }
+.navbar-nav .nav-item:nth-child(3) { animation-delay: 0.3s; }
+.navbar-nav .nav-item:nth-child(4) { animation-delay: 0.4s; }
+.navbar-nav .nav-item:nth-child(5) { animation-delay: 0.5s; }
+.navbar-nav .nav-item:nth-child(6) { animation-delay: 0.6s; }
+
+/* Pulse Animation for Active Link */
+@keyframes navPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
+}
+
+.navbar-nav .nav-link.active {
+    animation: navPulse 2s infinite;
+}
+
+/* Mobile Responsive Navigation Animations */
+@media (max-width: 991.98px) {
+    .navbar-nav .nav-link {
+        text-align: center;
+        margin: 0.2rem 0;
+        border-radius: 8px;
+    }
+    
+    .navbar-nav .nav-link::before {
+        height: 100%;
+        width: 0;
+        left: 0;
+        top: 0;
+        background: rgba(255, 255, 255, 0.1);
+        transform: none;
+    }
+    
+    .navbar-nav .nav-link:hover::before {
+        width: 100%;
+    }
+    
+    .navbar-collapse.show .nav-item {
+        animation: mobileNavSlideIn 0.4s ease forwards;
+    }
+}
+
+@keyframes mobileNavSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Smooth Scroll Animation */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Page Transition Animation */
+.page-transition {
+    animation: pageSlideIn 0.5s ease-out;
+}
+
+@keyframes pageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Advanced Navigation Animations */
+.navbar-scrolled {
+    box-shadow: 0 2px 20px rgba(76, 175, 80, 0.15);
+    backdrop-filter: blur(10px);
+    background-color: rgba(76, 175, 80, 0.95) !important;
+}
+
+.navbar-hidden {
+    transform: translateY(-100%);
+}
+
+/* Click Animation for Nav Links */
+.nav-link-clicked {
+    transform: scale(0.95) translateY(-2px);
+    background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Toggler Animation */
+.toggler-clicked {
+    transform: rotate(90deg);
+}
+
+.navbar-toggler-icon {
+    transition: all 0.3s ease;
+}
+
+/* Navigation Item Load Animation */
+.nav-item-loaded {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.navbar-nav .nav-item {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.4s ease;
+}
+
+.page-loaded .navbar-nav .nav-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Scroll-triggered Animations */
+.animate-in {
+    animation: slideInUp 0.6s ease forwards;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Enhanced Hover Effects */
+.navbar-nav .nav-link {
+    position: relative;
+    overflow: hidden;
+}
+
+.navbar-nav .nav-link:hover {
+    animation: navLinkPulse 0.6s ease;
+}
+
+@keyframes navLinkPulse {
+    0% { transform: translateY(-2px) scale(1); }
+    50% { transform: translateY(-2px) scale(1.05); }
+    100% { transform: translateY(-2px) scale(1); }
+}
+
+/* Gradient Border Animation */
+.navbar-nav .nav-link.active::before {
+    background: linear-gradient(90deg, #66BB6A, #4CAF50, #388E3C, #66BB6A);
+    background-size: 200% 100%;
+    animation: gradientShift 2s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Mobile Menu Enhancements */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: rgba(76, 175, 80, 0.98);
+        border-radius: 10px;
+        margin-top: 10px;
+        padding: 1rem;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-nav .nav-link {
+        backdrop-filter: blur(5px);
+        margin: 0.3rem 0;
+    }
+}
+
+/* Preloader Animation (Optional) */
+.nav-preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #4CAF50, #66BB6A, #4CAF50);
+    background-size: 200% 100%;
+    animation: preloaderMove 2s ease infinite;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.nav-preloader.active {
+    opacity: 1;
+}
+
+@keyframes preloaderMove {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Floating Navigation Effect */
+.navbar-floating {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+    border-radius: 15px;
+    background: rgba(76, 175, 80, 0.95);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px rgba(76, 175, 80, 0.2);
+    transition: all 0.4s ease;
+}
+
+/* Ripple Effect for Navigation */
+.nav-ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-ripple::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.nav-ripple:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* Magnetic Effect for Navigation Items */
+.nav-magnetic {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.nav-magnetic:hover {
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* Glitch Effect for Special Occasions */
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+.nav-glitch:hover {
+    animation: glitch 0.3s ease-in-out;
+}
+
+/* Layanan Page Specific Styles */
+.hover-lift {
+    transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(76, 175, 80, 0.2);
+}
+
+/* Service Card Animations */
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Icon Pulse Animation */
+@keyframes iconPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.card:hover .bi {
+    animation: iconPulse 0.6s ease;
+}
+
+/* Process Steps Animation */
+.card.border-primary:hover {
+    border-color: #4CAF50 !important;
+    background: linear-gradient(135deg, #E8F5E8 0%, #F1F8E9 100%);
+}
+
+.card.border-success:hover {
+    border-color: #66BB6A !important;
+    background: linear-gradient(135deg, #E8F5E8 0%, #F1F8E9 100%);
+}
+
+.card.border-warning:hover {
+    border-color: #FFC107 !important;
+    background: linear-gradient(135deg, #FFF8E1 0%, #FFFDE7 100%);
+}
+
+.card.border-info:hover {
+    border-color: #17A2B8 !important;
+    background: linear-gradient(135deg, #E0F2F1 0%, #E8F5E8 100%);
+}
+
+/* Gradient Backgrounds */
+.bg-gradient-green {
+    background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+}
+
+.bg-gradient-light-green {
+    background: linear-gradient(135deg, #66BB6A 0%, #4CAF50 100%);
+}
+
+/* Service Icon Hover Effects */
+.rounded-circle:hover {
+    transform: rotate(5deg) scale(1.05);
+    transition: all 0.3s ease;
+}
+
+/* Badge Animations */
+.badge {
+    transition: all 0.3s ease;
+}
+
+.badge:hover {
+    transform: scale(1.1);
+}
+
+/* Button Hover Enhancements */
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* List Item Hover */
+.list-unstyled li:hover {
+    background: rgba(76, 175, 80, 0.1);
+    padding: 0.5rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Responsive Enhancements */
+@media (max-width: 768px) {
+    .hover-lift:hover {
+        transform: translateY(-5px);
+    }
+    
+    .card:hover {
+        transform: translateY(-3px);
+    }
 }
 
 /* Positioning Helpers */
@@ -497,4 +1152,259 @@ body {
 .whatsapp-button {
     position: relative;
     z-index: 1;
+}
+/* R
+esponsive adjustments for sticky navbar */
+@media (max-width: 991.98px) {
+    body {
+        padding-top: 70px; /* Adjust for smaller navbar on mobile */
+    }
+    
+    .carousel.slide {
+        margin-top: -70px !important;
+        padding-top: 70px;
+    }
+    
+    .navbar.fixed-top {
+        min-height: 70px;
+    }
+    
+    /* Mobile navbar collapse animation */
+    .navbar-collapse {
+        background-color: rgba(76, 175, 80, 0.98);
+        margin-top: 10px;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-collapse.show {
+        animation: slideDown 0.3s ease;
+    }
+    
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    body {
+        padding-top: 65px;
+    }
+    
+    .carousel.slide {
+        margin-top: -65px !important;
+        padding-top: 65px;
+    }
+    
+    .navbar.fixed-top {
+        min-height: 65px;
+    }
+    
+    .navbar-brand {
+        font-size: 1rem;
+    }
+    
+    .navbar-brand img {
+        height: 24px !important;
+    }
+}
+
+/* Additional smooth transitions */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Improve navbar brand hover effect */
+.navbar-brand:hover {
+    transform: scale(1.02);
+    transition: transform 0.2s ease;
+}
+
+/* Navigation magnetic effect */
+.nav-magnetic {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.nav-magnetic:hover {
+    transform: translateY(-2px);
+}
+
+/* Navigation ripple effect */
+.nav-ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-ripple::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.nav-ripple:hover::before {
+    width: 300px;
+    height: 300px;
+}/
+* Fisioterapi Theme Specific Styles */
+.bg-gradient-green {
+    background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+}
+
+.bg-gradient-light-green {
+    background: linear-gradient(135deg, #66BB6A 0%, #81C784 100%);
+}
+
+/* Fisioterapi Cards */
+.fisio-card {
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.1);
+}
+
+.fisio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(76, 175, 80, 0.2);
+}
+
+/* Therapy Icons */
+.therapy-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    transition: all 0.3s ease;
+}
+
+.therapy-icon:hover {
+    transform: scale(1.1);
+}
+
+/* Progress indicators */
+.progress-step {
+    position: relative;
+}
+
+.progress-step::after {
+    content: '';
+    position: absolute;
+    top: 30px;
+    right: -50%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #4CAF50, #66BB6A);
+    z-index: -1;
+}
+
+.progress-step:last-child::after {
+    display: none;
+}
+
+/* Testimonial enhancements */
+.testimonial-card {
+    border-left: 4px solid #4CAF50;
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+    border-left-color: #66BB6A;
+    transform: translateY(-2px);
+}
+
+/* CTA Button enhancements */
+.btn-fisio {
+    background: linear-gradient(45deg, #4CAF50, #66BB6A);
+    border: none;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.btn-fisio:hover {
+    background: linear-gradient(45deg, #388E3C, #4CAF50);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+    color: white;
+}
+
+/* Responsive adjustments for fisioterapi content */
+@media (max-width: 768px) {
+    .therapy-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .progress-step::after {
+        display: none;
+    }
+    
+    .fisio-card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Animation for therapy cards */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Hover effects for service cards */
+.service-card {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1px solid rgba(76, 175, 80, 0.1);
+}
+
+.service-card:hover {
+    border-color: #4CAF50;
+    box-shadow: 0 10px 30px rgba(76, 175, 80, 0.15);
+}
+
+.service-card .card-body {
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card .card-body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.service-card:hover .card-body::before {
+    left: 100%;
 }

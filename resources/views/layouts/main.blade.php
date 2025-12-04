@@ -22,6 +22,9 @@
 </head>
 
 <body class="d-flex flex-column">
+    <!-- Navigation Preloader -->
+    <div class="nav-preloader" id="navPreloader"></div>
+    
     <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-brand-lightblue fixed-top">
             <div class="container-fluid">
@@ -36,13 +39,13 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                         @foreach($navigationMenus as $menu)
-                            <li class="nav-item px-lg-2">
+                            <li class="nav-item px-lg-2 nav-magnetic">
                                 @if($menu->type === 'static')
-                                    <a class="nav-link @yield($menu->active_class)" href="{{ $menu->url }}">
+                                    <a class="nav-link nav-ripple @yield($menu->active_class)" href="{{ $menu->url }}">
                                         {{ $menu->title }}
                                     </a>
                                 @else
-                                    <a class="nav-link" href="{{ $menu->url }}">
+                                    <a class="nav-link nav-ripple" href="{{ $menu->url }}">
                                         {{ $menu->title }}
                                     </a>
                                 @endif
@@ -59,7 +62,7 @@
 
     <!-- WhatsApp Floating Button -->
     <div class="whatsapp-float">
-        <a href="https://wa.me/628976623156?text=Halo%20Mend%20Wellness%20Clinic,%20saya%20ingin%20bertanya%20tentang%20layanan%20klinik." 
+        <a href="https://wa.me/628976623156?text=Halo%20Mend%20Fisioterapi%20Center,%20saya%20ingin%20konsultasi%20tentang%20fisioterapi." 
            target="_blank" 
            class="whatsapp-button"
            title="Chat dengan kami di WhatsApp">
@@ -83,7 +86,7 @@
                                     <td><i class="bi bi-envelope"></i></td>
                                     <td></td>
                                     <td><a class="link-light-silent"
-                                            href="mailto:digno.christopher@student.uns.ac.id">kontak@mendwellnessclinic.com</a>
+                                            href="mailto:info@mendfisioterapi.com">info@mendfisioterapi.com</a>
                                     </td>
                                 </tr>
                                 <tr>
@@ -125,7 +128,7 @@
                         class="col-12 col-md-12 col-lg-4 d-flex flex-column align-items-start align-items-md-center align-items-lg-start">
                         <div class="fs-4 mb-2 fw-bold">Temukan Kami</div>
                         <div>
-                            <p class="mb-1">klinik <strong>Mend Wellness Clinic</strong></p>
+                            <p class="mb-1">Pusat Fisioterapi <strong>Mend Wellness Clinic</strong></p>
                             <p class="mb-1">Jl. Cempedak No.317, RT.09/RW.03, Tempel, Caturtunggal, Kec. Depok, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55281</p>
                             <a class="link-light-silent" href="https://maps.app.goo.gl/fM5KxM6HPg2tn1rK6">Temukan kami di
                                 Google
@@ -142,13 +145,13 @@
                         <a class="navbar-brand text-light" href="/">
                             <img src="/assets/brand-logo.svg" alt="" height="50rem">
                             <span class="fs-3">
-                                Mend Wellness Clinic
+                                terapi Center
                             </span>
                         </a>
                     </div>
                     <div class="text-center text-light">
-                        &copy; 2022 <a target="_blank" class="link-light"
-                            href="https://s.id/KontakMendWellnessTeam">Mend Wellness Clinic
+                        &copy; 2024 <a target="_blank" class="link-light"
+                            href="https://s.id/KontakMendFisioterapiTeam">Mend Wellness Clinic
                             Team</a>, All Rights Reserved
                     </div>
                 </div>

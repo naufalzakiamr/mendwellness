@@ -1,10 +1,13 @@
-/// <reference path="F:/jquery-3.6.0.min.js" />
+// jQuery is loaded via CDN in the layout
 $.ajaxSetup({
     accepts: "application/json",
     type: "POST",
 });
 
 $(() => {
+    // SECTION Navigation Animations
+    initNavigationAnimations();
+    
     // SECTION Configure slick slider
     $(".slick-front").slick({
         infinite: true,
@@ -460,3 +463,144 @@ function updateTotalObat() {
     hargaTotal.text(jumlahObat.val() * hargaSatuanField.text());
 }
 // !SECTION Obat Operation
+
+// SECTION Navigation Animation Functions
+function initNavigationAnimations() {
+    // Add page transition class to main content
+    $('main').addClass('page-transition');
+    
+    // Navbar scroll effect
+    let lastScrollTop = 0;
+    const navbar = $('.navbar');
+    
+    $(window).scroll(function() {
+        const scrollTop = $(this).scrollTop();
+        
+        // Add shadow and background when scrolling
+        if (scrollTop > 50) {
+            navbar.addClass('navbar-scrolled');
+        } else {
+            navbar.removeClass('navbar-scrolled');
+        }
+        
+        // Optional: Hide/show navbar on scroll (uncomment if needed)
+        /*
+        if (scrollTop > lastScrollTop && scrollTop > 200) {
+            // Scrolling down - hide navbar
+            navbar.addClass('navbar-hidden');
+        } else {
+            // Scrolling up - show navbar
+            navbar.removeClass('navbar-hidden');
+        }
+        */
+        
+        lastScrollTop = scrollTop;
+    });
+    
+    // Active link highlighting based on scroll position
+    highlightActiveSection();
+    
+    // Smooth scroll for navigation links
+    $('.navbar-nav .nav-link').on('click', function(e) {
+        const href = $(this).attr('href');
+        
+        // Show preloader for external links
+        if (href && !href.startsWith('#') && !href.startsWith('javascript:')) {
+            $('#navPreloader').addClass('active');
+        }
+        
+        // Only apply smooth scroll for anchor links
+        if (href && href.startsWith('#')) {
+            e.preventDefault();
+            const target = $(href);
+            
+            if (target.length) {
+                $('html, body').animate({
+                    scrollTop: target.offset().top - 80
+                }, 800, 'easeInOutCubic');
+            }
+        }
+        
+        // Add click animation
+        $(this).addClass('nav-link-clicked');
+        setTimeout(() => {
+            $(this).removeClass('nav-link-clicked');
+        }, 300);
+    });
+    
+    // Mobile menu animation
+    $('.navbar-toggler').on('click', function() {
+        $(this).addClass('toggler-clicked');
+        setTimeout(() => {
+            $(this).removeClass('toggler-clicked');
+        }, 300);
+    });
+    
+    // Add loading animation to navigation items
+    $('.navbar-nav .nav-item').each(function(index) {
+        $(this).css('animation-delay', (index * 0.1) + 's');
+    });
+}
+
+function highlightActiveSection() {
+    $(window).on('scroll', function() {
+        const scrollPos = $(window).scrollTop() + 100;
+        
+        // Check each section
+        $('section[id], main[id], div[id]').each(function() {
+            const sectionTop = $(this).offset().top;
+            const sectionBottom = sectionTop + $(this).outerHeight();
+            const sectionId = $(this).attr('id');
+            
+            if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+                // Remove active class from all nav links
+                $('.navbar-nav .nav-link').removeClass('active');
+                
+                // Add active class to corresponding nav link
+                $(`.navbar-nav .nav-link[href="#${sectionId}"]`).addClass('active');
+            }
+        });
+    });
+}
+
+// Add custom easing function
+$.easing.easeInOutCubic = function (x, t, b, c, d) {
+    if ((t/=d/2) < 1) return c/2*t*t*t + b;
+    return c/2*((t-=2)*t*t + 2) + b;
+};
+
+// Page load animation
+$(window).on('load', function() {
+    // Add loaded class to trigger animations
+    $('body').addClass('page-loaded');
+    
+    // Animate navigation items on load
+    $('.navbar-nav .nav-item').each(function(index) {
+        const $this = $(this);
+        setTimeout(function() {
+            $this.addClass('nav-item-loaded');
+        }, index * 100);
+    });
+});
+
+// Add intersection observer for scroll animations
+if ('IntersectionObserver' in window) {
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-in');
+            }
+        });
+    }, observerOptions);
+    
+    // Observe elements for animation
+    $('.card, .testimonial-card, .slick-front-item').each(function() {
+        observer.observe(this);
+    });
+}
+// !SECTION Navigation Animation Functions

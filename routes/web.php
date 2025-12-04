@@ -11,13 +11,15 @@ use App\Http\Controllers\Admin\PageController as AdminPageController;
 // Public Routes
 Route::controller(UnauthController::class)->group(function () {
     Route::get("/", "index")->name("home");
-    Route::get("/tentang", "about");
-    Route::get("/layanan", "layanan");
+    Route::get("/tentang", "about")->name("tentang");
+    Route::get("/layanan", "layanan")->name("layanan");
     Route::get("/klinik-kami", "klinikKami");
-    Route::get("/kontak", "contact");
+    Route::get("/kontak", "contact")->name("kontak");
     Route::get("/acknowledgements", "acknowledgements");
     Route::post("/kontak", "submitContactMessage")->name("submitContactMessage");
 });
+
+
 
 // Reservasi Routes
 Route::get('/reservasi', [ReservasiController::class, 'index'])->name('reservasi');
